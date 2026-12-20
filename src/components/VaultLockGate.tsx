@@ -43,14 +43,6 @@ export const LOCK_CONFIG = {
       url: 'https://x.com/Forhanix',
       avatar: '/forhanix-avatar.jpg',
     },
-    {
-      id: 'sinisterx010',
-      handle: '@SinisterX010',
-      displayName: 'Sinister',
-      role: 'Co-Curator',
-      url: 'https://x.com/SinisterX010',
-      avatar: '/sinister-avatar.jpg',
-    },
   ] as LockAccount[],
 };
 
@@ -145,7 +137,7 @@ export function VaultLockGate({
   const handleUnlockSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!allFollowed) {
-      setErrorMsg('Follow both @Forhanix and @SinisterX010 first.');
+      setErrorMsg('Follow @Forhanix first.');
       return;
     }
     if (!linkValid) {
@@ -263,16 +255,16 @@ export function VaultLockGate({
             </h1>
 
             <p className="text-[13.5px] sm:text-[14px] leading-[1.58] text-[#B4BCB4] mt-2.5 mb-6">
-              Follow both curators and paste the X post link below to open all{' '}
+              Follow @Forhanix and paste the X post link below to open all{' '}
               <span className="text-[#F2EFE6] font-medium">{ANIME_STATS.total}</span> live,
               paywall-free anime interfaces.
             </p>
 
-            {/* STEP 01 — FOLLOW 2 CURATORS */}
+            {/* STEP 01 — FOLLOW CURATOR */}
             <div className="mb-5">
               <div className="flex items-center justify-between gap-2 mb-2.5">
                 <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.08em] text-[#9BA59D]">
-                  Step 01 · Follow 2 Accounts
+                  Step 01 · Follow @Forhanix
                 </span>
                 <span
                   className={`font-mono-tech text-[10.5px] ${
@@ -283,7 +275,7 @@ export function VaultLockGate({
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 gap-2.5">
                 {LOCK_CONFIG.accounts.map((acc) => {
                   const isDone = !!followed[acc.id];
                   return (
@@ -463,7 +455,7 @@ export function VaultLockGate({
 
       {/* Subtle Bottom Footer Note */}
       <div className="max-w-[1200px] w-full mx-auto text-center font-mono-tech text-[11px] text-[#8E9890]/85">
-        Curated by @Forhanix &amp; @SinisterX010 · Zero paid streams · 100% live-verified
+        Curated by @Forhanix · Zero paid streams · 100% live-verified
       </div>
     </div>
   );
