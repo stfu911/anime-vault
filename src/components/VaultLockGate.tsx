@@ -29,10 +29,10 @@ export interface LockAccount {
  * While `requiredStatusId` is empty, any valid X/Twitter status URL unlocks Step 2.
  */
 export const LOCK_CONFIG = {
-  storageKey: 'anime_vault_unlocked_v1',
-  progressKey: 'anime_vault_lock_progress_v1',
-  requiredPostUrl: 'https://x.com/Forhanix/status/2132534310767071251',
-  requiredStatusId: '2132534310767071251',
+  storageKey: 'anime_vault_unlocked_v2',
+  progressKey: 'anime_vault_lock_progress_v2',
+  requiredPostUrl: 'https://x.com/Forhanix/status/2134643931698876531',
+  requiredStatusId: '2134643931698876531',
   fallbackPostHubUrl: 'https://x.com/Forhanix',
   accounts: [
     {
