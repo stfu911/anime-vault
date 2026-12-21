@@ -25,14 +25,14 @@ export interface LockAccount {
 }
 
 /**
- * Update `requiredPostUrl` & `requiredStatusId` once the X post is published.
- * While `requiredStatusId` is empty, any valid X/Twitter status URL unlocks Step 2.
+ * Accepts any X/Twitter post URL from @Forhanix (https://x.com/Forhanix/status/...).
  */
 export const LOCK_CONFIG = {
-  storageKey: 'anime_vault_unlocked_v2',
-  progressKey: 'anime_vault_lock_progress_v2',
-  requiredPostUrl: 'https://x.com/Forhanix/status/2134643931698876531',
-  requiredStatusId: '2134643931698876531',
+  storageKey: 'anime_vault_unlocked_v1',
+  progressKey: 'anime_vault_lock_progress_v1',
+  requiredAuthor: 'forhanix',
+  requiredPostUrl: '',
+  requiredStatusId: '',
   fallbackPostHubUrl: 'https://x.com/Forhanix',
   accounts: [
     {
@@ -55,14 +55,15 @@ const TEASER_DOMAINS = [
   'animethemes.moe',
 ];
 
-function extractXStatusId(raw: string): string | null {
+function parseXStatus(raw: string): { author: string | null; id: string } | null {
   const trimmed = raw.trim();
   if (!trimmed) return null;
   const match =
-    /(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x\.com|twitter\.com)\/(?:[A-Za-z0-9_]+\/status|i\/web\/status)\/(\d{8,22})/i.exec(
+    /(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x\.com|twitter\.com)\/([A-Za-z0-9_]+)\/status\/(\d{5,25})/i.exec(
       trimmed
     );
-  return match ? match[1] : null;
+  if (!match) return null;
+  return { author: match[1].toLowerCase(), id: match[2] };
 }
 
 interface VaultLockGateProps {
@@ -103,10 +104,14 @@ export function VaultLockGate({
   const followedCount = LOCK_CONFIG.accounts.filter((a) => !!followed[a.id]).length;
   const allFollowed = followedCount === LOCK_CONFIG.accounts.length;
 
-  const parsedStatusId = extractXStatusId(postUrl);
-  const linkValid = LOCK_CONFIG.requiredStatusId
-    ? parsedStatusId === LOCK_CONFIG.requiredStatusId
-    : !!parsedStatusId;
+  const parsed = parseXStatus(postUrl);
+  const authorMatches =
+    !LOCK_CONFIG.requiredAuthor || parsed?.author === LOCK_CONFIG.requiredAuthor.toLowerCase();
+  const linkValid = Boolean(
+    parsed &&
+      authorMatches &&
+      (!LOCK_CONFIG.requiredStatusId || parsed.id === LOCK_CONFIG.requiredStatusId)
+  );
 
   const totalSteps = LOCK_CONFIG.accounts.length + 1;
   const completedSteps = followedCount + (linkValid ? 1 : 0);
@@ -124,10 +129,15 @@ export function VaultLockGate({
       setErrorMsg('');
       return;
     }
-    const id = extractXStatusId(value);
-    if (!id) {
-      setErrorMsg('Paste a valid X post link (x.com/.../status/...)');
-    } else if (LOCK_CONFIG.requiredStatusId && id !== LOCK_CONFIG.requiredStatusId) {
+    const nextParsed = parseXStatus(value);
+    if (!nextParsed) {
+      setErrorMsg('Paste a valid @Forhanix post link (https://x.com/Forhanix/status/...)');
+    } else if (
+      LOCK_CONFIG.requiredAuthor &&
+      nextParsed.author !== LOCK_CONFIG.requiredAuthor.toLowerCase()
+    ) {
+      setErrorMsg('Link must be a post from @Forhanix (https://x.com/Forhanix/status/...).');
+    } else if (LOCK_CONFIG.requiredStatusId && nextParsed.id !== LOCK_CONFIG.requiredStatusId) {
       setErrorMsg('That link doesn’t match the required post — tap Open Post to copy it.');
     } else {
       setErrorMsg('');
@@ -141,11 +151,7 @@ export function VaultLockGate({
       return;
     }
     if (!linkValid) {
-      setErrorMsg(
-        LOCK_CONFIG.requiredStatusId
-          ? 'Paste the exact X post link from Open Post to unlock.'
-          : 'Paste a valid X post link (x.com/.../status/...) to unlock.'
-      );
+      setErrorMsg('Paste any post link from @Forhanix (https://x.com/Forhanix/status/...) to unlock.');
       return;
     }
 
