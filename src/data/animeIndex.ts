@@ -135,15 +135,9 @@ export const ANIME_STATS = {
 
 export const CREDIT_PROFILES = [
   {
-    displayName: 'awful',
-    handle: '@itsawful911',
-    url: 'https://x.com/itsawful911',
-    avatar: '/awful-avatar.png',
-  },
-  {
-    displayName: 'Forha',
-    handle: '@Forhanvv',
-    url: 'https://x.com/Forhanvv',
-    avatar: '/forhanvv-avatar.jpg',
+    displayName: 'Forhanix',
+    handle: '@forhanix',
+    url: 'https://x.com/forhanix',
+    avatar: '/forhanix-avatar.jpg',
   },
 ] as const;

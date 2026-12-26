@@ -4,7 +4,9 @@ import {
   BookmarkSimple,
   Browser,
   Check,
+  ClockCounterClockwise,
   Copy,
+  Fire,
   MagnifyingGlass,
   Pause,
   Play,
@@ -26,17 +28,30 @@ import {
   type AnimeCategoryId,
   type AnimeSite,
 } from './data/animeIndex';
+import { SITE_STATUS, STATUS_CHECKED_AT } from './data/siteStatus';
+import {
+  isNewSite,
+  matchesFeature,
+  TRENDING_SEED_NAMES,
+  type FeatureFilter,
+} from './data/vaultFeatures';
 import { SakugaButton } from './components/SakugaButton';
 import { AnimeCard } from './components/AnimeCard';
 import { SiteFavicon } from './components/SiteFavicon';
 import { CommandPalette } from './components/CommandPalette';
 import { SiteInterfaceModal } from './components/SiteInterfaceModal';
-import { LOCK_CONFIG, VaultLockGate } from './components/VaultLockGate';
 
 const SAVED_STORAGE_KEY = 'anime_vault_saved_v1';
 const PAGE_STEP = 18;
+const RECENT_STORAGE_KEY = 'anime_vault_recent_v1';
+const TRENDING_API = 'https://anime-vault-trending.itsawful911.workers.dev';
 
-type QuickFilter = 'all' | 'top' | 'subdub' | 'clean' | 'oss' | 'rare';
+// Official Anime Vault token (launched 2026-12-23 on pump.fun)
+const TOKEN_CA = 'K6ppbhiRAK3Res8wQgd3U1mvsGcBtw1hYPaYYwNpump';
+const TOKEN_TICKER = '$AVAULT';
+const TOKEN_BUY_URL = `https://pump.fun/coin/${TOKEN_CA}`;
+
+type QuickFilter = 'all' | 'top' | 'subdub' | 'clean' | 'oss' | 'rare' | FeatureFilter;
 type ViewMode = 'grid' | 'list';
 
 const SPOTLIGHT_NAMES = ['Miruro', 'KotoPlay', 'Nyaa.si', 'Sakugabooru'];
@@ -59,13 +74,6 @@ async function copyPlainText(text: string): Promise<void> {
 }
 
 export default function App() {
-  const [unlocked, setUnlocked] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem(LOCK_CONFIG.storageKey) === '1';
-    } catch {
-      return false;
-    }
-  });
   const [selectedCategory, setSelectedCategory] = useState<'all' | AnimeCategoryId>('all');
   const [nsfwEnabled, setNsfwEnabled] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
@@ -77,6 +85,16 @@ export default function App() {
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [copiedSavedList, setCopiedSavedList] = useState(false);
+  const [copiedCA, setCopiedCA] = useState(false);
+  const [recentIds, setRecentIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(RECENT_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [trending, setTrending] = useState<Array<{ id: string; count: number }>>([]);
 
   // Full-site background video controls
   const [videoPaused, setVideoPaused] = useState(false);
@@ -114,6 +132,39 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    try {
+      localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(recentIds));
+    } catch {
+      // ignore storage errors
+    }
+  }, [recentIds]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${TRENDING_API}/trending`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!cancelled && data && Array.isArray(data.top)) setTrending(data.top);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const recordOpen = useCallback((site: AnimeSite) => {
+    setRecentIds((prev) => [site.id, ...prev.filter((id) => id !== site.id)].slice(0, 12));
+    try {
+      fetch(`${TRENDING_API}/click?id=${encodeURIComponent(site.id)}`, {
+        method: 'POST',
+        keepalive: true,
+      }).catch(() => {});
+    } catch {
+      // trending is best-effort
+    }
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -145,11 +196,15 @@ export default function App() {
     );
   }, []);
 
-  const handleOpenInterface = useCallback((site: AnimeSite) => {
-    setOpenTabs((prev) => (prev.some((t) => t.id === site.id) ? prev : [...prev, site]));
-    setActiveTabId(site.id);
-    setTabsModalVisible(true);
-  }, []);
+  const handleOpenInterface = useCallback(
+    (site: AnimeSite) => {
+      recordOpen(site);
+      setOpenTabs((prev) => (prev.some((t) => t.id === site.id) ? prev : [...prev, site]));
+      setActiveTabId(site.id);
+      setTabsModalVisible(true);
+    },
+    [recordOpen]
+  );
 
   const handleCloseTab = useCallback((id: string) => {
     setOpenTabs((prev) => {
@@ -216,6 +271,11 @@ export default function App() {
 
       if (quickFilter === 'top' && !site.topPick) return false;
       if (
+        ['nosignup', 'noads', 'dub', 'sub', 'download', 'new'].includes(quickFilter) &&
+        !matchesFeature(site, quickFilter as FeatureFilter)
+      )
+        return false;
+      if (
         quickFilter === 'subdub' &&
         !site.tags.some(
           (t) =>
@@ -258,17 +318,55 @@ export default function App() {
     });
   }, [nsfwEnabled, selectedCategory, savedOnly, savedSet, quickFilter, searchQuery]);
 
+  const sortedFilteredSites = useMemo(() => {
+    const rank = (site: AnimeSite) =>
+      SITE_STATUS[site.id] === 'down' ? 2 : SITE_STATUS[site.id] === 'blocked' ? 1 : 0;
+    return [...filteredSites].sort((a, b) => rank(a) - rank(b));
+  }, [filteredSites]);
+
+  const trendingSites = useMemo(() => {
+    const byId = new Map(ALL_ANIME_SITES.map((s) => [s.id, s]));
+    const real = trending
+      .map((t) => ({ site: byId.get(t.id), count: t.count }))
+      .filter(
+        (x): x is { site: AnimeSite; count: number } =>
+          !!x.site && (!x.site.nsfw || nsfwEnabled)
+      );
+    if (real.length >= 5) return real.slice(0, 10);
+    const seen = new Set(real.map((x) => x.site.id));
+    const seed = TRENDING_SEED_NAMES.map((name) => ALL_ANIME_SITES.find((s) => s.name === name))
+      .filter((s): s is AnimeSite => !!s && !seen.has(s.id))
+      .map((site) => ({ site, count: 0 }));
+    return [...real, ...seed].slice(0, 10);
+  }, [trending, nsfwEnabled]);
+
+  const recentSites = useMemo(
+    () =>
+      recentIds
+        .map((id) => ALL_ANIME_SITES.find((s) => s.id === id))
+        .filter((s): s is AnimeSite => !!s && (!s.nsfw || nsfwEnabled)),
+    [recentIds, nsfwEnabled]
+  );
+
+  const newSites = useMemo(
+    () => ALL_ANIME_SITES.filter((s) => isNewSite(s) && (!s.nsfw || nsfwEnabled)),
+    [nsfwEnabled]
+  );
+
+  const showFeatureRows =
+    selectedCategory === 'all' && !searchQuery.trim() && !savedOnly && quickFilter === 'all';
+
   const shouldPaginate =
     selectedCategory === 'all' &&
     !searchQuery.trim() &&
     !savedOnly &&
     quickFilter === 'all' &&
     !showAll &&
-    filteredSites.length > visibleLimit;
+    sortedFilteredSites.length > visibleLimit;
 
   const visibleSites = shouldPaginate
-    ? filteredSites.slice(0, visibleLimit)
-    : filteredSites;
+    ? sortedFilteredSites.slice(0, visibleLimit)
+    : sortedFilteredSites;
 
   const jumpToSite = useCallback((pick: AnimeSite, delayMs = 200) => {
     if (pick.nsfw) setNsfwEnabled(true);
@@ -338,16 +436,7 @@ export default function App() {
       </div>
 
       {/* FOREGROUND SITE SHELL */}
-      {!unlocked ? (
-        <VaultLockGate
-          onUnlock={() => setUnlocked(true)}
-          bgMuted={bgMuted}
-          videoPaused={videoPaused}
-          onToggleAudio={toggleBgAudio}
-          onToggleVideo={toggleBgVideo}
-        />
-      ) : (
-        <>
+      <>
         <div className="relative z-10 flex flex-col min-h-[100dvh]">
         {/* Translucent Frosted Glass Navbar */}
         <header className="sticky top-0 z-30 h-[62px] bg-[#0B110E]/75 backdrop-blur-md border-b border-[#F2EFE6]/10">
@@ -356,7 +445,7 @@ export default function App() {
               href="#top"
               className="inline-flex items-center gap-2.5 text-[#F2EFE6] no-underline shrink-0"
             >
-              <span className="font-editorial text-[25px] leading-none tracking-[-0.01em]">
+              <span className="font-editorial text-[21px] sm:text-[25px] leading-none tracking-[-0.01em]">
                 Anime Vault
               </span>
               <span className="hidden lg:inline-block font-mono-tech text-[10.5px] text-[#AEB6AE] px-2.5 py-0.5 rounded-full bg-[#F2EFE6]/6 border border-[#F2EFE6]/10">
@@ -438,19 +527,19 @@ export default function App() {
                 onClick={toggleBgVideo}
                 aria-label={videoPaused ? 'Play background video' : 'Pause background video'}
                 title={videoPaused ? 'Play background video' : 'Pause background video'}
-                className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#121916]/75 border border-[#F2EFE6]/14 text-[#AEB6AE] hover:text-[#F2EFE6] cursor-pointer transition-colors shrink-0"
+                className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#121916]/75 border border-[#F2EFE6]/14 text-[#AEB6AE] hover:text-[#F2EFE6] cursor-pointer transition-colors shrink-0"
               >
                 {videoPaused ? <Play size={13} weight="fill" /> : <Pause size={13} weight="fill" />}
               </button>
 
-              {CREDIT_PROFILES.map((profile, idx) => (
+              {CREDIT_PROFILES.map((profile) => (
                 <a
                   key={profile.handle}
                   href={profile.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${
-                    idx === 1 ? 'hidden xl:inline-flex' : 'hidden sm:inline-flex'
+                    'inline-flex'
                   } items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#121916]/75 border border-[#F2EFE6]/14 hover:border-[#E6C677]/45 transition-colors no-underline shrink-0`}
                 >
                   <img
@@ -467,6 +556,61 @@ export default function App() {
             </div>
           </div>
         </header>
+
+        {/* Official token banner */}
+        <div className="relative z-20 border-b border-[#E6C677]/35 bg-gradient-to-r from-[#141007]/92 via-[#1D1608]/92 to-[#141007]/92 backdrop-blur-md">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-7 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-2">
+            <div className="inline-flex items-center gap-2.5 min-w-0">
+              <img
+                src="/token-logo.jpg"
+                alt="ANIME VAULT token logo"
+                width={30}
+                height={30}
+                className="w-[30px] h-[30px] rounded-full object-cover border border-[#E6C677]/60 shrink-0"
+              />
+              <span className="relative flex w-2 h-2 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7ED493] opacity-70" />
+                <span className="relative inline-flex rounded-full w-2 h-2 bg-[#7ED493]" />
+              </span>
+              <span className="text-[13px] sm:text-[13.5px] text-[#F2EFE6] whitespace-nowrap">
+                <b className="text-[#E6C677]">{TOKEN_TICKER}</b> is LIVE — the official Anime
+                Vault token
+              </span>
+            </div>
+            <div className="inline-flex items-center gap-2 min-w-0">
+              <button
+                type="button"
+                onClick={async () => {
+                  await copyPlainText(TOKEN_CA);
+                  setCopiedCA(true);
+                  window.setTimeout(() => setCopiedCA(false), 1800);
+                }}
+                title="Copy contract address"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0B100E]/80 hover:bg-[#18221D] border border-[#F2EFE6]/18 hover:border-[#E6C677]/55 text-[#D7DBD2] hover:text-[#F2EFE6] transition-colors cursor-pointer min-w-0"
+              >
+                <span className="font-mono-tech text-[11px] truncate max-w-[150px] sm:max-w-[260px]">
+                  CA: {TOKEN_CA}
+                </span>
+                {copiedCA ? (
+                  <Check size={13} weight="bold" className="text-[#7ED493] shrink-0" />
+                ) : (
+                  <Copy size={13} weight="bold" className="shrink-0" />
+                )}
+                <span className="text-[11.5px] font-medium shrink-0">
+                  {copiedCA ? 'Copied!' : 'Copy'}
+                </span>
+              </button>
+              <a
+                href={TOKEN_BUY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#E6C677] hover:bg-[#F2D893] text-[#0E1311] border border-[#F2D893] text-[12.5px] font-bold no-underline transition-colors shrink-0"
+              >
+                Buy {TOKEN_TICKER}
+              </a>
+            </div>
+          </div>
+        </div>
 
         <main className="flex-1">
           {/* QUIET FULL-BLEED HERO OVERLAY */}
@@ -586,8 +730,8 @@ export default function App() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       aria-label="Filter anime sites"
-                      placeholder="Filter Miruro, Sakugabooru..."
-                      className="w-full bg-[#0F1512]/88 border border-[#F2EFE6]/14 rounded-[11px] pl-9 pr-8 py-2 text-[13.5px] text-[#F2EFE6] placeholder:text-[#768078] focus:outline-none focus:border-[#E6C677]/60 transition-colors"
+                      placeholder="Search sites..."
+                      className="w-full bg-[#0F1512]/88 border border-[#F2EFE6]/14 rounded-[11px] pl-9 pr-8 py-2 text-[16px] sm:text-[13.5px] text-[#F2EFE6] placeholder:text-[#768078] focus:outline-none focus:border-[#E6C677]/60 transition-colors"
                     />
                     {searchQuery && (
                       <button
@@ -658,13 +802,19 @@ export default function App() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 mt-2.5">
-                <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="flex items-center gap-1.5 flex-nowrap overflow-x-auto no-scrollbar min-w-0">
                   {(
                     [
                       ['all', 'Everything'],
                       ['top', 'Top Picks'],
+                      ['new', '✦ New'],
+                      ['nosignup', 'No signup'],
+                      ['noads', 'No ads'],
+                      ['dub', 'Dub'],
+                      ['sub', 'Sub'],
+                      ['download', 'Download'],
                       ['subdub', 'Sub / Dub'],
-                      ['clean', 'Clean / No Ads'],
+                      ['clean', 'Clean UI'],
                       ['oss', 'Open Source'],
                       ['rare', 'Rare & Archives'],
                     ] as Array<[QuickFilter, string]>
@@ -673,7 +823,7 @@ export default function App() {
                       key={key}
                       type="button"
                       onClick={() => setQuickFilter(key)}
-                      className={`px-2.5 py-1 rounded-full text-[11.5px] font-medium border cursor-pointer transition-colors ${
+                      className={`shrink-0 px-2.5 py-1 rounded-full text-[11.5px] font-medium border cursor-pointer transition-colors ${
                         quickFilter === key
                           ? 'bg-[#E6C677]/18 text-[#F2D893] border-[#E6C677]/50'
                           : 'bg-transparent text-[#AEB6AE] border-[#F2EFE6]/10 hover:text-[#F2EFE6]'
@@ -721,6 +871,50 @@ export default function App() {
               </div>
             </div>
 
+            <div className="flex items-center gap-3 flex-wrap text-[11px] text-[#8E9890] -mt-3 mb-5 px-1">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#7ED493]" /> Live
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#E6C677]" /> Bot-blocked, still active
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#6B726B]" /> Down
+              </span>
+              <span>· status checked {STATUS_CHECKED_AT}</span>
+            </div>
+
+            {showFeatureRows && (
+              <div className="flex flex-col gap-5 mb-7">
+                <FeatureRow
+                  title="Trending today"
+                  icon={<Fire size={16} weight="fill" className="text-[#E6C677]" />}
+                  items={trendingSites.map(({ site, count }, i) => ({
+                    site,
+                    badge: count > 0 ? `${count} opens` : `#${i + 1}`,
+                  }))}
+                  onOpen={handleOpenInterface}
+                />
+                {recentSites.length > 0 && (
+                  <FeatureRow
+                    title="Recently viewed"
+                    icon={
+                      <ClockCounterClockwise size={16} weight="bold" className="text-[#E6C677]" />
+                    }
+                    items={recentSites.map((site) => ({ site, badge: 'Continue' }))}
+                    onOpen={handleOpenInterface}
+                    onClear={() => setRecentIds([])}
+                  />
+                )}
+                <FeatureRow
+                  title="New in vault"
+                  icon={<SparkleIcon />}
+                  items={newSites.map((site) => ({ site, badge: 'NEW' }))}
+                  onOpen={handleOpenInterface}
+                />
+              </div>
+            )}
+
             {/* 18+ Opt-In Gate Card */}
             {isHentaiGateLocked ? (
               <div className="glass-panel !border-[#E58080]/35 rounded-[18px] p-8 sm:p-10 text-center max-w-[540px] mx-auto my-8">
@@ -752,16 +946,18 @@ export default function App() {
                       : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'
                   }
                 >
-                  {visibleSites.map((site) => (
+                  {visibleSites.map((site, siteIndex) => (
                     <AnimeCard
                       key={site.id}
                       site={site}
                       saved={savedSet.has(site.id)}
                       highlighted={highlightedId === site.id}
                       viewMode={viewMode}
+                      priority={siteIndex < 3}
                       onToggleSave={toggleSave}
                       onOpenInterface={handleOpenInterface}
                       onTagClick={handleTagClick}
+                      onVisit={recordOpen}
                     />
                   ))}
                 </div>
@@ -826,6 +1022,22 @@ export default function App() {
                   </a>
                 </span>
               ))}
+              <span className="text-[#F2EFE6]/20">/</span>
+              <a
+                href={TOKEN_BUY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#E6C677] hover:text-[#F2D893] font-semibold no-underline transition-colors"
+              >
+                {TOKEN_TICKER} on pump.fun
+              </a>
+              <span className="text-[#F2EFE6]/20">/</span>
+              <a
+                href="/analytics.html"
+                className="text-[#E8E4D8] hover:text-[#E6C677] font-medium no-underline transition-colors"
+              >
+                Analytics
+              </a>
             </div>
           </div>
         </footer>
@@ -854,8 +1066,77 @@ export default function App() {
           setActiveTabId(null);
         }}
       />
-        </>
-      )}
+      </>
+    </div>
+  );
+}
+
+
+function SparkleIcon() {
+  return <span className="text-[#E6C677] text-[14px] leading-none">✦</span>;
+}
+
+function FeatureRow({
+  title,
+  icon,
+  items,
+  onOpen,
+  onClear,
+}: {
+  title: string;
+  icon: React.ReactNode;
+  items: Array<{ site: AnimeSite; badge: string }>;
+  onOpen: (site: AnimeSite) => void;
+  onClear?: () => void;
+}) {
+  if (!items.length) return null;
+  return (
+    <div>
+      <div className="flex items-center gap-2 mb-2.5 px-0.5">
+        {icon}
+        <h3 className="font-editorial text-[22px] font-normal text-[#F6F3EB] m-0">{title}</h3>
+        {onClear && (
+          <button
+            type="button"
+            onClick={onClear}
+            className="ml-auto text-[11.5px] text-[#AEB6AE] hover:text-[#F2EFE6] bg-transparent border-0 cursor-pointer"
+          >
+            Clear
+          </button>
+        )}
+      </div>
+      <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+        {items.map(({ site, badge }) => (
+          <button
+            key={site.id}
+            type="button"
+            onClick={() => onOpen(site)}
+            className="shrink-0 w-[168px] text-left rounded-[14px] bg-[#0F1512]/88 border border-[#F2EFE6]/12 hover:border-[#E6C677]/55 transition-colors p-3 cursor-pointer"
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <SiteFavicon domain={site.domain} name={site.name} size="sm" />
+              <span className="text-[13px] font-semibold text-[#F2EFE6] truncate">{site.name}</span>
+              <span
+                className={`ml-auto w-2 h-2 rounded-full shrink-0 ${
+                  SITE_STATUS[site.id] === 'down'
+                    ? 'bg-[#6B726B]'
+                    : SITE_STATUS[site.id] === 'blocked'
+                      ? 'bg-[#E6C677]'
+                      : 'bg-[#7ED493]'
+                }`}
+              />
+            </span>
+            <span className="flex items-center justify-between gap-2 mt-2">
+              <span className="text-[11px] text-[#AEB6AE] truncate">
+                {CATEGORY_MAP[site.category].shortLabel}
+              </span>
+              <span className="font-mono-tech text-[10px] px-1.5 py-0.5 rounded-full bg-[#E6C677]/14 text-[#E6C677] shrink-0">
+                {badge}
+              </span>
+            </span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

@@ -1,0 +1,1969 @@
+[
+  {
+    "name": "Miruro",
+    "url": "https://miruro.to/",
+    "id": "anime-1",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "KotoPlay",
+    "url": "https://kotoplay.to/",
+    "id": "anime-2",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Re:ANIME",
+    "url": "https://reanime.cz/",
+    "id": "anime-3",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AllManga",
+    "url": "https://allmanga.to/",
+    "id": "anime-4",
+    "code": 0,
+    "status": "blocked"
+  },
+  {
+    "name": "AniZone",
+    "url": "https://anizone.to/",
+    "id": "anime-5",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Aniyan",
+    "url": "https://aniyan.to/",
+    "id": "anime-6",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Gotaku",
+    "url": "https://gotaku.to/",
+    "id": "anime-7",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MKissa",
+    "url": "https://mkissa.to/",
+    "id": "anime-8",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Ani.pm",
+    "url": "https://anipm.pk/",
+    "id": "anime-9",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniLight",
+    "url": "https://anilight.live/",
+    "id": "anime-10",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "NekoWatch",
+    "url": "https://nekowatch.xyz/",
+    "id": "anime-11",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Anidap",
+    "url": "https://anidap.lol/",
+    "id": "anime-12",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniXo",
+    "url": "https://anixo.live/",
+    "id": "anime-13",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Anistream",
+    "url": "https://anistream.one/",
+    "id": "anime-14",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "WeebTube",
+    "url": "https://weebtube.cc/",
+    "id": "anime-15",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "YugenAnime",
+    "url": "https://yugenanime.tv/",
+    "id": "anime-16",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniDream (Shiroko)",
+    "url": "https://anidream.to/",
+    "id": "anime-17",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AnimeGG",
+    "url": "https://www.animegg.org/",
+    "id": "anime-18",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniCine",
+    "url": "https://anicine.live/",
+    "id": "anime-19",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AnimeHeaven",
+    "url": "https://animeheaven.me/",
+    "id": "anime-20",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniWorld",
+    "url": "https://aniworld.to/",
+    "id": "anime-21",
+    "code": 0,
+    "status": "blocked"
+  },
+  {
+    "name": "Internet Archive Anime",
+    "url": "https://archive.org/search?query=anime",
+    "id": "anime-22",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "TioAnime",
+    "url": "https://tioanime.com/",
+    "id": "anime-23",
+    "code": 0,
+    "status": "blocked"
+  },
+  {
+    "name": "AnimeSaturn",
+    "url": "https://www.animesaturn.cx/",
+    "id": "anime-24",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniLibria",
+    "url": "https://anilibria.top/",
+    "id": "anime-25",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Animenosub",
+    "url": "https://animenosub.to/",
+    "id": "anime-26",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "AniYomi Web (Anitaku)",
+    "url": "https://gogoanime3.co/",
+    "id": "anime-27",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Kuudere",
+    "url": "https://kuudere.to/",
+    "id": "anime-28",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "animepahe",
+    "url": "https://animepahe.pw/",
+    "id": "anime-29",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "WCO (WatchCartoonOnline)",
+    "url": "https://www.wco.tv/",
+    "id": "anime-30",
+    "code": 0,
+    "status": "blocked"
+  },
+  {
+    "name": "Sudatchi",
+    "url": "https://sudatchi.com/",
+    "id": "anime-31",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "RiveStream Anime",
+    "url": "https://www.rivestream.app/",
+    "id": "anime-32",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "JKAnime",
+    "url": "https://jkanime.net/",
+    "id": "anime-33",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "AnimeGO",
+    "url": "https://animego.org/",
+    "id": "anime-34",
+    "code": 500,
+    "status": "down"
+  },
+  {
+    "name": "Shinden",
+    "url": "https://shinden.pl/",
+    "id": "anime-35",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "AnimeFire",
+    "url": "https://animefire.plus/",
+    "id": "anime-36",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Comick",
+    "url": "https://comick.io/",
+    "id": "anime-37",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "WeebCentral",
+    "url": "https://weebcentral.com/",
+    "id": "anime-38",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Asura Scans",
+    "url": "https://asurascans.com/",
+    "id": "anime-39",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MangaKatana",
+    "url": "https://mangakatana.com/",
+    "id": "anime-40",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Flame Comics",
+    "url": "https://flamecomics.xyz/",
+    "id": "anime-41",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Cubari",
+    "url": "https://cubari.moe/",
+    "id": "anime-42",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Dynasty Scans",
+    "url": "https://dynasty-scans.com/",
+    "id": "anime-43",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Rawkuma",
+    "url": "https://rawkuma.com/",
+    "id": "anime-44",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "KLManga",
+    "url": "https://klz9.com/",
+    "id": "anime-45",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Sen Manga",
+    "url": "https://raw.senmanga.com/",
+    "id": "anime-46",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MangaPillar",
+    "url": "https://mangapill.com/",
+    "id": "anime-47",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Atsumaru",
+    "url": "https://atsu.moe/",
+    "id": "anime-48",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "TCB Scans",
+    "url": "https://tcbonepiecechapters.com/",
+    "id": "anime-49",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "DemonicScans",
+    "url": "https://demonicscans.org/",
+    "id": "anime-50",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Vortex Scans",
+    "url": "https://vortexscans.org/",
+    "id": "anime-51",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "ManhuaPlus",
+    "url": "https://manhuaplus.com/",
+    "id": "anime-52",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MangaGeko",
+    "url": "https://www.mgeko.cc/",
+    "id": "anime-53",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MangaKakalot",
+    "url": "https://www.mangakakalot.gg/",
+    "id": "anime-54",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Nicovideo Seiga",
+    "url": "https://seiga.nicovideo.jp/manga/",
+    "id": "anime-55",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Tonari no Young Jump",
+    "url": "https://tonarinoyj.jp/",
+    "id": "anime-56",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Comic Walker (KadoComi)",
+    "url": "https://comic-walker.com/",
+    "id": "anime-57",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Gangan Online",
+    "url": "https://www.ganganonline.com/",
+    "id": "anime-58",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "SnowMTL",
+    "url": "https://snowmtl.ru/",
+    "id": "anime-59",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "ComicK Mirror",
+    "url": "https://comick.cc/",
+    "id": "anime-60",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MangaFire",
+    "url": "https://mangafire.to/",
+    "id": "anime-61",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Kagane",
+    "url": "https://kagane.org/",
+    "id": "anime-62",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Hive Toon (Void Scans)",
+    "url": "https://hivetoon.com/",
+    "id": "anime-63",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MangaLib",
+    "url": "https://mangalib.me/",
+    "id": "anime-64",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "VyManga",
+    "url": "https://vymanga.com/",
+    "id": "anime-65",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MangaGo",
+    "url": "https://www.mangago.me/",
+    "id": "anime-66",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "VNDB",
+    "url": "https://vndb.org/",
+    "id": "anime-67",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Syosetsu (Narou)",
+    "url": "https://syosetu.com/",
+    "id": "anime-68",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Ttsu Ebook Reader",
+    "url": "https://reader.ttsu.app/",
+    "id": "anime-69",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Witch Cult Translations",
+    "url": "https://witchculttranslation.com/",
+    "id": "anime-70",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Fuwanovel",
+    "url": "https://fuwanovel.net/",
+    "id": "anime-71",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "RanobeDB",
+    "url": "https://ranobedb.org/",
+    "id": "anime-72",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Kakuyomu",
+    "url": "https://kakuyomu.jp/",
+    "id": "anime-73",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "JNovels",
+    "url": "https://jnovels.com/",
+    "id": "anime-74",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Baka-Tsuki",
+    "url": "https://www.baka-tsuki.org/",
+    "id": "anime-75",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "itch.io Visual Novels",
+    "url": "https://itch.io/games/tag-visual-novel",
+    "id": "anime-76",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Alphapolis",
+    "url": "https://www.alphapolis.co.jp/",
+    "id": "anime-77",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "WTR-Lab",
+    "url": "https://wtr-lab.com/",
+    "id": "anime-78",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Zetro Translation",
+    "url": "https://zetrotranslation.com/",
+    "id": "anime-79",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Shosetsu",
+    "url": "https://shosetsu.app/",
+    "id": "anime-80",
+    "code": 0,
+    "status": "down"
+  },
+  {
+    "name": "NovelUpdates",
+    "url": "https://www.novelupdates.com/",
+    "id": "anime-81",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Hameln (Syosetu.org)",
+    "url": "https://syosetu.org/",
+    "id": "anime-82",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "NovelBin",
+    "url": "https://novelbin.com/",
+    "id": "anime-83",
+    "code": 503,
+    "status": "down"
+  },
+  {
+    "name": "LightNovelWorld",
+    "url": "https://www.lightnovelworld.co/",
+    "id": "anime-84",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Royal Road",
+    "url": "https://www.royalroad.com/",
+    "id": "anime-85",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Just Light Novels",
+    "url": "https://www.justlightnovels.com/",
+    "id": "anime-86",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Ranobes",
+    "url": "https://ranobes.top/",
+    "id": "anime-87",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "FreeWebNovel",
+    "url": "https://freewebnovel.com/",
+    "id": "anime-88",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Ryuugames",
+    "url": "https://www.ryuugames.com/",
+    "id": "anime-89",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "LuciferDonghua",
+    "url": "https://luciferdonghua.in/",
+    "id": "anime-90",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "DonghuaStream",
+    "url": "https://donghuastream.org/",
+    "id": "anime-91",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AnimeKhor",
+    "url": "https://animekhor.org/",
+    "id": "anime-92",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Animexin",
+    "url": "https://animexin.dev/",
+    "id": "anime-93",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "LMAnime",
+    "url": "https://lmanime.com/",
+    "id": "anime-94",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Anime4i",
+    "url": "https://anime4i.com/",
+    "id": "anime-95",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "NarulDonghua",
+    "url": "https://naruldonghua.com/",
+    "id": "anime-96",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AcFun",
+    "url": "https://www.acfun.cn/",
+    "id": "anime-97",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MyAnime.live",
+    "url": "https://myanime.live/",
+    "id": "anime-98",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "DonghuaWorld",
+    "url": "https://donghuaworld.com/",
+    "id": "anime-99",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "DonghuaLife",
+    "url": "https://donghualife.com/",
+    "id": "anime-100",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Moegirlpedia",
+    "url": "https://zh.moegirl.org.cn/",
+    "id": "anime-101",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Nyaa.si",
+    "url": "https://nyaa.si/",
+    "id": "anime-102",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AnimeTosho",
+    "url": "https://animetosho.org/",
+    "id": "anime-103",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "SeaDex",
+    "url": "https://seadex.moe/",
+    "id": "anime-104",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "SubsPlease",
+    "url": "https://subsplease.org/",
+    "id": "anime-105",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Kayoanime",
+    "url": "https://kayoanime.com/",
+    "id": "anime-106",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "NIBL XDCC",
+    "url": "https://nibl.co.uk/",
+    "id": "anime-107",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Anime-Sharing",
+    "url": "https://www.anime-sharing.com/",
+    "id": "anime-108",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Erai-raws",
+    "url": "https://www.erai-raws.info/",
+    "id": "anime-109",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Tokyo Insider",
+    "url": "https://www.tokyoinsider.com/",
+    "id": "anime-110",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniDL",
+    "url": "https://anidl.org/",
+    "id": "anime-111",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AnimeBytes",
+    "url": "https://animebytes.tv/",
+    "id": "anime-112",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "AniRena",
+    "url": "https://www.anirena.com/",
+    "id": "anime-113",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Mikan Project",
+    "url": "https://mikanani.me/",
+    "id": "anime-114",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "DMHY",
+    "url": "https://share.dmhy.org/",
+    "id": "anime-115",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "ShanProject",
+    "url": "https://www.shanaproject.com/",
+    "id": "anime-116",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Nyaa-Enhancer",
+    "url": "https://github.com/Arad119/Nyaa-Enhancer",
+    "id": "anime-117",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Animk XDCC",
+    "url": "https://animk.info/",
+    "id": "anime-118",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Bangumi.moe",
+    "url": "https://bangumi.moe/",
+    "id": "anime-119",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Comicat",
+    "url": "https://comicat.org/",
+    "id": "anime-120",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Kisssub",
+    "url": "https://www.kisssub.org/",
+    "id": "anime-121",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Nyaa.land",
+    "url": "https://nyaa.land/",
+    "id": "anime-122",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Knaben Anime",
+    "url": "https://knaben.org/",
+    "id": "anime-123",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "U2 Share (DMHY)",
+    "url": "https://u2.dmhy.org/",
+    "id": "anime-124",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AvistaZ",
+    "url": "https://avistaz.to/",
+    "id": "anime-125",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AnimeOut",
+    "url": "https://www.animeout.xyz/",
+    "id": "anime-126",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "AnimeKaizoku",
+    "url": "https://animekaizoku.com/",
+    "id": "anime-127",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "AcgnX (Tokyo)",
+    "url": "https://www.acgnx.se/",
+    "id": "anime-128",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "MKV BASE Anime",
+    "url": "https://mkvbase.site/",
+    "id": "anime-129",
+    "code": 0,
+    "status": "down"
+  },
+  {
+    "name": "Seanime",
+    "url": "https://seanime.app/",
+    "id": "anime-130",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Hayase",
+    "url": "https://hayase.watch/",
+    "id": "anime-131",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Stremio",
+    "url": "https://www.stremio.com/",
+    "id": "anime-132",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Aniyomi",
+    "url": "https://aniyomi.org/",
+    "id": "anime-133",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Mihon",
+    "url": "https://mihon.app/",
+    "id": "anime-134",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "ani-cli",
+    "url": "https://github.com/pystardust/ani-cli",
+    "id": "anime-135",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "mpv Player",
+    "url": "https://mpv.io/",
+    "id": "anime-136",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Anime4K Shaders",
+    "url": "https://bloc97.github.io/Anime4K/",
+    "id": "anime-137",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AnymeX",
+    "url": "https://anymex.vercel.app/",
+    "id": "anime-138",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Anikku",
+    "url": "https://anikku-app.github.io/",
+    "id": "anime-139",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Sora (iOS)",
+    "url": "https://github.com/cranci1/Sora",
+    "id": "anime-140",
+    "code": 404,
+    "status": "down"
+  },
+  {
+    "name": "Paperback (iOS)",
+    "url": "https://paperback.moe/",
+    "id": "anime-141",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Aidoku (iOS)",
+    "url": "https://aidoku.app/",
+    "id": "anime-142",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Anikin",
+    "url": "https://github.com/jerry08/Anikin",
+    "id": "anime-143",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Mizuki",
+    "url": "https://mizuki.to/",
+    "id": "anime-144",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Jellyfin",
+    "url": "https://jellyfin.org/",
+    "id": "anime-145",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Komga",
+    "url": "https://komga.org/",
+    "id": "anime-146",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Kavita",
+    "url": "https://www.kavitareader.com/",
+    "id": "anime-147",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Suwayomi",
+    "url": "https://github.com/Suwayomi/Suwayomi-Server",
+    "id": "anime-148",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Sonarr",
+    "url": "https://sonarr.tv/",
+    "id": "anime-149",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Taiga",
+    "url": "https://taiga.moe/",
+    "id": "anime-150",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Shoko Anime",
+    "url": "https://shokoanime.com/",
+    "id": "anime-151",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Komikku",
+    "url": "https://komikku-app.github.io/",
+    "id": "anime-152",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Tachimanga (iOS)",
+    "url": "https://tachimanga.app/",
+    "id": "anime-153",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Houdoku",
+    "url": "https://houdoku.org/",
+    "id": "anime-154",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "HakuNeko",
+    "url": "https://hakuneko.download/",
+    "id": "anime-155",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Syncplay",
+    "url": "https://syncplay.pl/",
+    "id": "anime-156",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Aegisub",
+    "url": "https://aegisub.org/",
+    "id": "anime-157",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "IINA (macOS)",
+    "url": "https://iina.io/",
+    "id": "anime-158",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Prowlarr",
+    "url": "https://prowlarr.com/",
+    "id": "anime-159",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniTrend",
+    "url": "https://anitrend.co/",
+    "id": "anime-160",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Otraku",
+    "url": "https://github.com/lotusprey/otraku",
+    "id": "anime-161",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Haruneko",
+    "url": "https://github.com/manga-download/haruneko",
+    "id": "anime-162",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MPV.net",
+    "url": "https://github.com/mpvnet-player/mpv.net",
+    "id": "anime-163",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "CloudStream",
+    "url": "https://cloudstream.on.fleek.co/",
+    "id": "anime-164",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "qBittorrent",
+    "url": "https://www.qbittorrent.org/",
+    "id": "anime-165",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MyAnimeList (MAL)",
+    "url": "https://myanimelist.net/",
+    "id": "anime-166",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "LiveChart.me",
+    "url": "https://www.livechart.me/",
+    "id": "anime-167",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MAL-Sync",
+    "url": "https://malsync.moe/",
+    "id": "anime-168",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Anime Filler List",
+    "url": "https://www.animefillerlist.com/",
+    "id": "anime-169",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Chiaki.site",
+    "url": "https://chiaki.site/",
+    "id": "anime-170",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "trace.moe",
+    "url": "https://trace.moe/",
+    "id": "anime-171",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "SauceNAO",
+    "url": "https://saucenao.com/",
+    "id": "anime-172",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Kuroiru",
+    "url": "https://kuroiru.co/",
+    "id": "anime-173",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniChart",
+    "url": "https://anichart.net/",
+    "id": "anime-174",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AnimeSchedule.net",
+    "url": "https://animeschedule.net/",
+    "id": "anime-175",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Notify.moe",
+    "url": "https://notify.moe/",
+    "id": "anime-176",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Bangumi.tv",
+    "url": "https://bgm.tv/",
+    "id": "anime-177",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Annict",
+    "url": "https://annict.com/",
+    "id": "anime-178",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MAL-Graph (anime.plus)",
+    "url": "https://anime.plus/",
+    "id": "anime-179",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniSearch",
+    "url": "https://www.anisearch.com/",
+    "id": "anime-180",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniBrain AI",
+    "url": "https://anibrain.ai/",
+    "id": "anime-181",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Anikore",
+    "url": "https://www.anikore.jp/",
+    "id": "anime-182",
+    "code": 202,
+    "status": "up"
+  },
+  {
+    "name": "MyWaifuList",
+    "url": "https://mywaifulist.moe/",
+    "id": "anime-183",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Jikan API",
+    "url": "https://jikan.moe/",
+    "id": "anime-184",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Anime Offline Database",
+    "url": "https://github.com/manami-project/anime-offline-database",
+    "id": "anime-185",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Filmarks Anime",
+    "url": "https://filmarks.com/list-anime",
+    "id": "anime-186",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniDB",
+    "url": "https://anidb.net/",
+    "id": "anime-187",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Shoboi Calendar",
+    "url": "https://cal.syoboi.jp/",
+    "id": "anime-188",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Kitsu",
+    "url": "https://kitsu.app/",
+    "id": "anime-189",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "SIMKL",
+    "url": "https://simkl.com/",
+    "id": "anime-190",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Anime-Planet",
+    "url": "https://www.anime-planet.com/",
+    "id": "anime-191",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Behind The Voice Actors (Anime)",
+    "url": "https://www.behindthevoiceactors.com/anime/",
+    "id": "anime-192",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Sakuga Blog",
+    "url": "https://blog.sakugabooru.com/",
+    "id": "anime-193",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Wallhaven (Anime)",
+    "url": "https://wallhaven.cc/search?categories=010&purity=100&sorting=toplist",
+    "id": "anime-194",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Sakugabooru",
+    "url": "https://www.sakugabooru.com/post",
+    "id": "anime-195",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Ghibli Official Stills",
+    "url": "https://www.ghibli.jp/works/",
+    "id": "anime-196",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Catsuka",
+    "url": "https://www.catsuka.com/",
+    "id": "anime-197",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Safebooru",
+    "url": "https://safebooru.org/",
+    "id": "anime-198",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Danbooru",
+    "url": "https://danbooru.donmai.us/",
+    "id": "anime-199",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Zerochan",
+    "url": "https://www.zerochan.net/",
+    "id": "anime-200",
+    "code": 500,
+    "status": "down"
+  },
+  {
+    "name": "Yande.re",
+    "url": "https://yande.re/",
+    "id": "anime-201",
+    "code": 0,
+    "status": "blocked"
+  },
+  {
+    "name": "Anime-Pictures",
+    "url": "https://anime-pictures.net/",
+    "id": "anime-202",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Character Design References",
+    "url": "https://characterdesignreferences.com/",
+    "id": "anime-203",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Waifu2x",
+    "url": "https://www.waifu2x.net/",
+    "id": "anime-204",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Wave Motion Cannon",
+    "url": "https://wavemotioncannon.com/",
+    "id": "anime-205",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "E-Shuushuu",
+    "url": "https://e-shuushuu.net/",
+    "id": "anime-206",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "IQDB",
+    "url": "https://iqdb.org/",
+    "id": "anime-207",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Upscayl",
+    "url": "https://upscayl.org/",
+    "id": "anime-208",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Booru.org",
+    "url": "https://booru.org/",
+    "id": "anime-209",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniPaint / Pixivision",
+    "url": "https://www.pixivision.net/en/",
+    "id": "anime-210",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Settei Dreams",
+    "url": "https://setteidreams.net/",
+    "id": "anime-211",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Fancaps Anime",
+    "url": "https://fancaps.net/anime/",
+    "id": "anime-212",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "ASCII2D",
+    "url": "https://ascii2d.net/",
+    "id": "anime-213",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Konachan (Safe)",
+    "url": "https://konachan.net/",
+    "id": "anime-214",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "MyFigureCollection",
+    "url": "https://myfigurecollection.net/",
+    "id": "anime-215",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Animation Screencaps",
+    "url": "https://animationscreencaps.com/",
+    "id": "anime-216",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AnimeThemes.moe",
+    "url": "https://animethemes.moe/",
+    "id": "anime-217",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "LISTEN.moe",
+    "url": "https://listen.moe/",
+    "id": "anime-218",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Anime Music Quiz (AMQ)",
+    "url": "https://animemusicquiz.com/",
+    "id": "anime-219",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Anison.info",
+    "url": "https://anison.info/",
+    "id": "anime-220",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniPlaylist",
+    "url": "https://aniplaylist.com/",
+    "id": "anime-221",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Openings.moe",
+    "url": "https://openings.moe/",
+    "id": "anime-222",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "R/a/dio",
+    "url": "https://r-a-d.io/",
+    "id": "anime-223",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AniSongDB",
+    "url": "https://anisongdb.com/",
+    "id": "anime-224",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Gensokyo Radio",
+    "url": "https://gensokyoradio.net/",
+    "id": "anime-225",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Sukidesuost",
+    "url": "https://sukidesuost.info/",
+    "id": "anime-226",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "UtaiteDB",
+    "url": "https://utaitedb.net/",
+    "id": "anime-227",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "TouhouDB",
+    "url": "https://touhoudb.com/",
+    "id": "anime-228",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "VGMdb",
+    "url": "https://vgmdb.net/",
+    "id": "anime-229",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Lyrical Nonsense",
+    "url": "https://www.lyrical-nonsense.com/",
+    "id": "anime-230",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "VocaDB",
+    "url": "https://vocadb.net/",
+    "id": "anime-231",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "osu!",
+    "url": "https://osu.ppy.sh/",
+    "id": "anime-232",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "AnimeLyrics",
+    "url": "https://www.animelyrics.com/",
+    "id": "anime-233",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "KHInsider OSTs",
+    "url": "https://downloads.khinsider.com/",
+    "id": "anime-234",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "EverythingMoe",
+    "url": "https://everythingmoe.com/",
+    "id": "anime-235",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Wotaku.wiki",
+    "url": "https://wotaku.wiki/",
+    "id": "anime-236",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "FMHY Anime Guide",
+    "url": "https://fmhy.net/video#anime-streaming",
+    "id": "anime-237",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Jimaku.cc",
+    "url": "https://jimaku.cc/",
+    "id": "anime-238",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Mokuro Reader",
+    "url": "https://reader.mokuro.app/",
+    "id": "anime-239",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Yomitan",
+    "url": "https://yomitan.wiki/",
+    "id": "anime-240",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "JPDB.io",
+    "url": "https://jpdb.io/",
+    "id": "anime-241",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Immersion Kit",
+    "url": "https://www.immersionkit.com/",
+    "id": "anime-242",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "TheIndex.moe",
+    "url": "https://theindex.moe/",
+    "id": "anime-243",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Kitsunekko",
+    "url": "https://kitsunekko.net/",
+    "id": "anime-244",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Animelon",
+    "url": "https://animelon.com/",
+    "id": "anime-245",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "asbplayer",
+    "url": "https://killergerbah.github.io/asbplayer/",
+    "id": "anime-246",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Jisho.org",
+    "url": "https://jisho.org/",
+    "id": "anime-247",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Learn Natively",
+    "url": "https://learnnatively.com/",
+    "id": "anime-248",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AnimeBracket",
+    "url": "https://animebracket.com/",
+    "id": "anime-249",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Tachiyomi / Mihon Extensions Index",
+    "url": "https://keiyoushi.github.io/",
+    "id": "anime-250",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "AnimeSuki",
+    "url": "https://forums.animesuki.com/",
+    "id": "anime-251",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "TheMoeWay",
+    "url": "https://learnjapanese.moe/",
+    "id": "anime-252",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Massif",
+    "url": "https://massif.la/ja",
+    "id": "anime-253",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Anki",
+    "url": "https://apps.ankiweb.net/",
+    "id": "anime-254",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Subtitle Edit",
+    "url": "https://www.nikse.dk/subtitleedit",
+    "id": "anime-255",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Sora / Anime Extensions",
+    "url": "https://wotaku.wiki/software",
+    "id": "anime-256",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Hanime.tv",
+    "url": "https://hanime.tv/",
+    "id": "anime-257",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "E-Hentai",
+    "url": "https://e-hentai.org/",
+    "id": "anime-258",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Sukebei Nyaa",
+    "url": "https://sukebei.nyaa.si/",
+    "id": "anime-259",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "OppaiStream",
+    "url": "https://oppai.stream/",
+    "id": "anime-260",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Hentai.tv",
+    "url": "https://hentai.tv/",
+    "id": "anime-261",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Hitomi.la",
+    "url": "https://hitomi.la/",
+    "id": "anime-262",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Gelbooru",
+    "url": "https://gelbooru.com/",
+    "id": "anime-263",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "HentaiNexus",
+    "url": "https://hentainexus.com/",
+    "id": "anime-264",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Tsumino",
+    "url": "https://www.tsumino.com/",
+    "id": "anime-265",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "HentaiFox",
+    "url": "https://hentaifox.com/",
+    "id": "anime-266",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "F95zone",
+    "url": "https://f95zone.to/",
+    "id": "anime-267",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "HentaiMama",
+    "url": "https://hentaimama.io/",
+    "id": "anime-268",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "HentaiSea",
+    "url": "https://hentaisea.com/",
+    "id": "anime-269",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "3Hentai",
+    "url": "https://3hentai.net/",
+    "id": "anime-270",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Rule34Video",
+    "url": "https://rule34video.com/",
+    "id": "anime-271",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Chaika Panda",
+    "url": "https://panda.chaika.moe/",
+    "id": "anime-272",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "Sankaku Channel",
+    "url": "https://chan.sankakucomplex.com/",
+    "id": "anime-273",
+    "code": 200,
+    "status": "up"
+  },
+  {
+    "name": "nHentai",
+    "url": "https://nhentai.net/",
+    "id": "anime-274",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "HentaiHaven",
+    "url": "https://hentaihaven.xxx/",
+    "id": "anime-275",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Hanime1.me",
+    "url": "https://hanime1.me/",
+    "id": "anime-276",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Rule34.xxx",
+    "url": "https://rule34.xxx/",
+    "id": "anime-277",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "IMHentai",
+    "url": "https://imhentai.xxx/",
+    "id": "anime-278",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "MuchoHentai",
+    "url": "https://muchohentai.com/",
+    "id": "anime-279",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "HentaiRead",
+    "url": "https://hentairead.com/",
+    "id": "anime-280",
+    "code": 403,
+    "status": "blocked"
+  },
+  {
+    "name": "Hentai2Read",
+    "url": "https://hentai2read.com/",
+    "id": "anime-281",
+    "code": 0,
+    "status": "down"
+  }
+]

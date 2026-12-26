@@ -5,11 +5,12 @@ import {
   Browser,
   Check,
   Copy,
-  CursorClick,
   Sparkle,
   WarningOctagon,
 } from '@phosphor-icons/react';
 import { CATEGORY_MAP, type AnimeSite } from '../data/animeIndex';
+import { SITE_STATUS, STATUS_CHECKED_AT } from '../data/siteStatus';
+import { isNewSite } from '../data/vaultFeatures';
 import { SakugaButton } from './SakugaButton';
 import { SiteFavicon } from './SiteFavicon';
 
@@ -38,11 +39,10 @@ interface AnimeCardProps {
   onToggleSave: (id: string) => void;
   onOpenInterface: (site: AnimeSite) => void;
   onTagClick?: (tag: string) => void;
+  onVisit?: (site: AnimeSite) => void;
+  priority?: boolean;
 }
 
-const VIRTUAL_DESKTOP_W = 1280;
-const VIRTUAL_DESKTOP_H = 800;
-const SCROLL_SETTLE_MS = 260;
 
 export const AnimeCard = memo(function AnimeCard({
   site,
@@ -52,89 +52,35 @@ export const AnimeCard = memo(function AnimeCard({
   onToggleSave,
   onOpenInterface,
   onTagClick,
+  onVisit,
+  priority = false,
 }: AnimeCardProps) {
   const [copied, setCopied] = useState(false);
-  const [mountIframe, setMountIframe] = useState(false);
-  const [liveStatus, setLiveStatus] = useState<'idle' | 'loading' | 'live' | 'blocked'>('idle');
-  const [interactive, setInteractive] = useState(false);
-  const [frameScale, setFrameScale] = useState(0.31);
-
+  const [previewStage, setPreviewStage] = useState(0); // 0 thum, 1 mshots, 2 placeholder
+  const [previewLoaded, setPreviewLoaded] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
-  const settleTimerRef = useRef<number | null>(null);
-  const viewportBoxRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     return () => {
       if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
-      if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
     };
   }, []);
 
-  // Smooth scroll-debounced viewport mounting: never spawns iframes while scrolling fast,
-  // and immediately unmounts off-screen iframes to keep RAM and 60fps scrolling effortless
-  useEffect(() => {
-    if (viewMode !== 'grid') return;
-    const el = viewportBoxRef.current;
-    if (!el) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const isVisible = entries[0]?.isIntersecting ?? false;
-        if (settleTimerRef.current) {
-          window.clearTimeout(settleTimerRef.current);
-          settleTimerRef.current = null;
-        }
-
-        if (isVisible) {
-          settleTimerRef.current = window.setTimeout(() => {
-            setMountIframe(true);
-            setLiveStatus((prev) => (prev === 'idle' ? 'loading' : prev));
-          }, SCROLL_SETTLE_MS);
-        } else {
-          setMountIframe(false);
-          setInteractive(false);
-        }
-      },
-      { rootMargin: '80px 0px', threshold: 0.01 }
-    );
-    io.observe(el);
-
-    const ro = new ResizeObserver((entries) => {
-      const w = entries[0]?.contentRect.width;
-      if (w && w > 0) {
-        setFrameScale(w / VIRTUAL_DESKTOP_W);
-      }
-    });
-    ro.observe(el);
-
-    return () => {
-      io.disconnect();
-      ro.disconnect();
-      if (settleTimerRef.current) {
-        window.clearTimeout(settleTimerRef.current);
-        settleTimerRef.current = null;
-      }
-    };
-  }, [viewMode]);
-
-  useEffect(() => {
-    if (viewMode !== 'grid' || !mountIframe) return;
-    const onMessage = (e: MessageEvent) => {
-      const d = e.data;
-      if (!d || d.type !== 'AV_PROXY_STATUS' || d.id !== site.id) return;
-      if (d.status === 'ok') {
-        setLiveStatus('live');
-      } else if (d.status === 'blocked') {
-        setLiveStatus('blocked');
-      }
-    };
-    window.addEventListener('message', onMessage);
-    return () => window.removeEventListener('message', onMessage);
-  }, [site.id, viewMode, mountIframe]);
-
   const catMeta = CATEGORY_MAP[site.category];
+  const status = SITE_STATUS[site.id] ?? 'up';
+  const statusDot =
+    status === 'down' ? 'bg-[#6B726B]' : status === 'blocked' ? 'bg-[#E6C677]' : 'bg-[#7ED493]';
+  const statusTitle =
+    status === 'down'
+      ? `Down — checked ${STATUS_CHECKED_AT}`
+      : status === 'blocked'
+        ? `Bot-blocked but active — checked ${STATUS_CHECKED_AT}`
+        : `Live — checked ${STATUS_CHECKED_AT}`;
   const isNsfw = !!site.nsfw;
-  const proxySrc = `/api/proxy?url=${encodeURIComponent(site.url)}&mode=card&id=${encodeURIComponent(site.id)}`;
+  const previewSrc =
+    previewStage === 0
+      ? `https://image.thum.io/get/width/640/crop/400/noanimate/${site.url}`
+      : `https://s0.wp.com/mshots/v1/${encodeURIComponent(site.url)}?w=640`;
 
   const handleCopy = async () => {
     await copyUrl(site.url);
@@ -177,6 +123,17 @@ export const AnimeCard = memo(function AnimeCard({
               >
                 {catMeta.shortLabel}
               </span>
+              <span className={`w-2 h-2 rounded-full shrink-0 ${statusDot}`} title={statusTitle} />
+              {isNewSite(site) && (
+                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#7ED493]/18 text-[#7ED493] shrink-0">
+                  NEW
+                </span>
+              )}
+              {status === 'down' && (
+                <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-[#F2EFE6]/10 text-[#AEB6AE] shrink-0">
+                  Down
+                </span>
+              )}
             </div>
             <p className="text-[12.5px] text-[#AEB6AE] mt-0.5 m-0 md:truncate">{site.summary}</p>
           </div>
@@ -213,6 +170,7 @@ export const AnimeCard = memo(function AnimeCard({
           <SakugaButton
             variant="compact"
             href={site.url}
+            onClick={() => onVisit?.(site)}
             target="_blank"
             rel="noopener noreferrer"
             isActive={!isNsfw && !!site.topPick}
@@ -229,12 +187,11 @@ export const AnimeCard = memo(function AnimeCard({
     );
   }
 
-  const shouldMountLiveFrame = mountIframe && liveStatus !== 'blocked';
 
   return (
     <article
       id={site.id}
-      className={`anime-card flex flex-col justify-between overflow-hidden ${
+      className={`anime-card flex flex-col justify-between overflow-hidden ${status === 'down' ? 'opacity-60' : ''} ${
         isNsfw ? 'anime-card--nsfw' : ''
       } ${highlighted ? 'anime-card--highlighted' : ''}`}
     >
@@ -242,22 +199,7 @@ export const AnimeCard = memo(function AnimeCard({
         {/* Minimal Browser Tab Chrome */}
         <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#0C120F]/85 border-b border-[#F2EFE6]/10">
           <div className="flex items-center gap-2 min-w-0">
-            <span
-              className={`w-2 h-2 rounded-full shrink-0 transition-colors ${
-                liveStatus === 'live'
-                  ? 'bg-[#7ED493]'
-                  : liveStatus === 'loading'
-                    ? 'bg-[#E6C677] animate-pulse'
-                    : 'bg-[#F2EFE6]/25'
-              }`}
-              title={
-                liveStatus === 'live'
-                  ? 'Live website interface active'
-                  : liveStatus === 'loading'
-                    ? 'Loading live interface...'
-                    : 'Ready'
-              }
-            />
+            <span className={`w-2 h-2 rounded-full shrink-0 ${statusDot}`} title={statusTitle} />
             <SiteFavicon domain={site.domain} name={site.name} nsfw={isNsfw} size="sm" />
             <span className="font-mono-tech text-[11px] text-[#C8CFC8] truncate">
               {site.domain}
@@ -265,26 +207,6 @@ export const AnimeCard = memo(function AnimeCard({
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            {liveStatus === 'live' && mountIframe && (
-              <button
-                type="button"
-                onClick={() => setInteractive((v) => !v)}
-                aria-pressed={interactive}
-                title={
-                  interactive
-                    ? 'Click preview to expand full tab'
-                    : 'Interact directly inside this card'
-                }
-                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border transition-colors cursor-pointer ${
-                  interactive
-                    ? 'bg-[#E6C677] text-[#0E1311] border-[#F2D893]'
-                    : 'bg-[#18211D]/80 text-[#AEB6AE] border-[#F2EFE6]/12 hover:text-[#F2D893] hover:border-[#E6C677]/45'
-                }`}
-              >
-                <CursorClick size={10} weight="bold" />
-                <span>{interactive ? 'Active' : 'Interact'}</span>
-              </button>
-            )}
             <button
               type="button"
               onClick={() => onToggleSave(site.id)}
@@ -303,9 +225,8 @@ export const AnimeCard = memo(function AnimeCard({
           </div>
         </div>
 
-        {/* Always-Live Website Interface Viewport (Scroll-Debounced & Isolated) */}
+        {/* Fast screenshot preview (live iframe only in modal on click) */}
         <div
-          ref={viewportBoxRef}
           style={{ contain: 'strict' }}
           className="group relative w-full aspect-[16/10] bg-[#0D1310] overflow-hidden border-b border-[#F2EFE6]/10"
         >
@@ -319,11 +240,7 @@ export const AnimeCard = memo(function AnimeCard({
                 </span>
               </div>
               <span className="font-mono-tech text-[9px] px-1.5 py-0.5 rounded bg-[#F2EFE6]/6 text-[#9FA9A0] shrink-0">
-                {liveStatus === 'blocked'
-                  ? 'Direct Shield'
-                  : liveStatus === 'loading'
-                    ? 'Loading Live...'
-                    : catMeta.shortLabel}
+                {catMeta.shortLabel}
               </span>
             </div>
 
@@ -355,34 +272,28 @@ export const AnimeCard = memo(function AnimeCard({
               </div>
               <div className="h-6 rounded-[6px] bg-[#E6C677]/[0.1] border border-[#E6C677]/20 px-2 flex items-center justify-center">
                 <span className="font-mono-tech text-[9px] text-[#E6C677] font-semibold">
-                  {liveStatus === 'blocked' ? 'Visit ↗' : 'Live UI'}
+                  {'Preview'}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Live Proxied 1280x800 Desktop Interface */}
-          {shouldMountLiveFrame && (
-            <iframe
-              src={proxySrc}
-              title={`${site.name} live website interface`}
-              loading="lazy"
+          {previewStage < 2 && (
+            <img
+              src={previewSrc}
+              alt={`${site.name} preview`}
+              loading={priority ? 'eager' : 'lazy'}
+              fetchPriority={priority ? 'high' : 'auto'}
+              decoding="async"
               referrerPolicy="no-referrer"
-              sandbox="allow-scripts allow-forms"
-              style={{
-                width: `${VIRTUAL_DESKTOP_W}px`,
-                height: `${VIRTUAL_DESKTOP_H}px`,
-                transform: `scale(${frameScale})`,
-                transformOrigin: 'top left',
-              }}
-              className={`absolute top-0 left-0 z-10 border-0 bg-[#101613] transition-opacity duration-200 ${
-                liveStatus === 'live' ? 'opacity-100' : 'opacity-0'
-              } ${interactive ? 'pointer-events-auto' : 'pointer-events-none'}`}
+              onLoad={() => setPreviewLoaded(true)}
+              onError={() => { setPreviewLoaded(false); setPreviewStage((v) => v + 1); }}
+              className={`absolute inset-0 z-10 w-full h-full object-cover object-top transition-opacity duration-200 ${previewLoaded ? 'opacity-100' : 'opacity-0'}`}
             />
           )}
 
           {/* Hover Click-to-Expand Overlay */}
-          {!interactive && (
+          {true && (
             <button
               type="button"
               onClick={() => onOpenInterface(site)}
@@ -395,11 +306,9 @@ export const AnimeCard = memo(function AnimeCard({
               </span>
               <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] text-[#F2EFE6]/90 bg-[#0E1411]/88 px-2 py-0.5 rounded-full border border-[#F2EFE6]/14">
                 <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    liveStatus === 'live' ? 'bg-[#7ED493]' : 'bg-[#E6C677]'
-                  }`}
+                  className="w-1.5 h-1.5 rounded-full bg-[#7ED493]"
                 />
-                <span>{liveStatus === 'live' ? 'LIVE' : 'DIRECT'}</span>
+                <span>LIVE</span>
               </span>
             </button>
           )}
@@ -430,6 +339,16 @@ export const AnimeCard = memo(function AnimeCard({
               >
                 {catMeta.shortLabel}
               </span>
+              {isNewSite(site) && (
+                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#7ED493]/18 text-[#7ED493]">
+                  NEW
+                </span>
+              )}
+              {status === 'down' && (
+                <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-[#F2EFE6]/10 text-[#AEB6AE]">
+                  Down
+                </span>
+              )}
               {site.topPick && !isNsfw && (
                 <span className="inline-flex items-center gap-0.5 text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-[#F2EFE6]/10 text-[#F2EFE6]">
                   <Sparkle size={9} weight="fill" className="text-[#E6C677]" aria-hidden="true" />
@@ -492,6 +411,7 @@ export const AnimeCard = memo(function AnimeCard({
         <SakugaButton
           variant="compact"
           href={site.url}
+          onClick={() => onVisit?.(site)}
           target="_blank"
           rel="noopener noreferrer"
           ariaLabel={`Visit ${site.name} externally`}
